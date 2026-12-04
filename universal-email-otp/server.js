@@ -11,6 +11,10 @@ const config = require("./src/config");
 
 const app = express();
 
+const dns = require('node:dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
+
+
 app.disable("x-powered-by");
 
 app.use(express.json({
