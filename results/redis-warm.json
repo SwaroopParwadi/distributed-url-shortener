@@ -1,0 +1,21 @@
+{
+  "scenario": "redis-warm",
+  "workers": 20,
+  "requested_seconds": 20,
+  "elapsed_seconds": 20.028,
+  "attempts": 13800,
+  "successful_redirects": 13800,
+  "requests_per_second": 689.04,
+  "successful_redirects_per_second": 689.04,
+  "error_rate_percent": 0.0,
+  "successful_latency_ms": {
+    "p50": 22.549,
+    "p95": 64.99,
+    "p99": 115.716
+  },
+  "statuses": {
+    "302": 13800
+  },
+  "errors": {},
+  "passed": true
+}

@@ -1,0 +1,21 @@
+{
+  "scenario": "redis-outage",
+  "workers": 20,
+  "requested_seconds": 20,
+  "elapsed_seconds": 20.039,
+  "attempts": 6846,
+  "successful_redirects": 6846,
+  "requests_per_second": 341.63,
+  "successful_redirects_per_second": 341.63,
+  "error_rate_percent": 0.0,
+  "successful_latency_ms": {
+    "p50": 48.015,
+    "p95": 125.532,
+    "p99": 242.464
+  },
+  "statuses": {
+    "302": 6846
+  },
+  "errors": {},
+  "passed": true
+}

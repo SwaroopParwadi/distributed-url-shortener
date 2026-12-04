@@ -1,0 +1,12 @@
+Distributed URL Shortener/
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── backend/
+├── frontend/
+├── universal-email-otp/
+├── scripts/
+├── results/
+├── .env
+├── .gitignore
+└── docker-compose.yml

@@ -1,0 +1,21 @@
+{
+  "scenario": "postgres-only",
+  "workers": 20,
+  "requested_seconds": 20,
+  "elapsed_seconds": 20.02,
+  "attempts": 10101,
+  "successful_redirects": 10101,
+  "requests_per_second": 504.54,
+  "successful_redirects_per_second": 504.54,
+  "error_rate_percent": 0.0,
+  "successful_latency_ms": {
+    "p50": 31.641,
+    "p95": 71.784,
+    "p99": 226.223
+  },
+  "statuses": {
+    "302": 10101
+  },
+  "errors": {},
+  "passed": true
+}

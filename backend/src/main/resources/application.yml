@@ -1,0 +1,92 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  shutdown: graceful
+
+spring:
+  application:
+    name: distributed-url-shortener
+
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+  config:
+    import: "optional:file:../.env[.properties]"
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${DB_NAME}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+    show-sql: false
+    open-in-view: false
+
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+
+  otp:
+    service-url: ${OTP_SERVICE_URL:http://127.0.0.1:4000}
+    jwt-secret: ${OTP_JWT_SECRET}
+    issuer: universal-email-otp
+
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    issuer: distributed-url-shortener
+    audience: ${APP_JWT_AUDIENCE:url-shortener-api}
+    expiration-seconds: ${APP_JWT_EXPIRATION_SECONDS:1800}
+
+  rate-limit:
+    otp-request:
+      limit: ${OTP_REQUEST_IP_LIMIT:5}
+      window-seconds: ${OTP_REQUEST_IP_WINDOW_SECONDS:600}
+
+    link-creation:
+      limit: ${LINK_CREATION_IP_LIMIT:30}
+      window-seconds: ${LINK_CREATION_IP_WINDOW_SECONDS:60}
+
+    analytics:
+      queue-capacity: ${CLICK_EVENT_QUEUE_CAPACITY:4096}
+      shutdown-wait-seconds: ${CLICK_EVENT_SHUTDOWN_WAIT_SECONDS:10}        
+
+logging:
+  level:
+    root: INFO
+    com.urlshortener: INFO
+    org.springframework.security: INFO
+
+url-shortener:
+  redirect-cache:
+    ttl-seconds: 30

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shortlink</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <button class="brand" id="home" type="button"><span class="brand-mark" aria-hidden="true">↗</span> Shortlink</button>
+      <nav aria-label="Main navigation">
+        <button id="show-dashboard" class="button quiet" type="button">My links</button>
+        <button id="sign-in" class="button quiet" type="button">Sign in</button>
+        <button id="sign-up" class="button dark" type="button">Create account</button>
+        <button id="sign-out" class="button quiet" type="button" hidden>Sign out</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section id="shortener" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-copy">
+        <h1 id="hero-heading">Shorten a URL.</h1>
+        <p>Turn a long URL into a short link you can share. Sign in to manage links and track clicks.</p>
+      </div>
+      <form id="create-link" class="card create-card">
+        <label for="original-url">Destination URL</label>
+        <div class="create-row">
+          <input id="original-url" name="originalUrl" type="url" placeholder="https://example.com/your-page" required>
+          <button class="button primary" type="submit">Shorten link <span aria-hidden="true">↗</span></button>
+        </div>
+        <details>
+          <summary>Link options</summary>
+          <div class="option-grid">
+            <label>Custom alias<input name="customAlias" pattern="[A-Za-z0-9_\-]{4,32}" maxlength="32" placeholder="e.g. my-link"></label>
+            <label>Title<input name="title" maxlength="255" placeholder="e.g. Project notes"></label>
+            <label>Expires at (local time)<input name="expiresAt" type="datetime-local"></label>
+          </div>
+        </details>
+        <p class="feedback" id="create-feedback" role="status" hidden></p>
+        <div class="result" id="create-result" hidden>
+          <a id="new-link" target="_blank" rel="noopener noreferrer"></a>
+          <button class="button dark" id="copy-link" type="button">Copy link</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dashboard" aria-labelledby="dashboard-heading" hidden>
+      <div class="section-heading">
+        <div><h1 id="dashboard-heading" tabindex="-1">My links</h1><p id="account-email"></p></div>
+        <button class="button primary" id="new-link-button" type="button">New link</button>
+      </div>
+      <div class="card dashboard-panel">
+        <p class="feedback" id="dashboard-feedback" role="status" hidden></p>
+        <div id="link-list" class="link-list"></div>
+        <div id="pagination" class="pagination" hidden>
+          <button class="button quiet" id="prev-page" type="button">Previous</button>
+          <span id="page-label"></span>
+          <button class="button quiet" id="next-page" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-top">
+      <h2 id="auth-title">Sign in</h2>
+      <button class="button icon" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form id="auth-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+      <label id="code-field" hidden>Verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label>
+      <p class="feedback" id="auth-feedback" role="status" hidden></p>
+      <div class="dialog-actions">
+        <button class="button primary" type="submit">Send code</button>
+        <button class="button quiet" id="change-email" type="button" hidden>Change email</button>
+        <button class="button quiet" id="resend" type="button" hidden>Resend code</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <div class="dialog-top">
+      <h2 id="edit-title">Edit link</h2>
+      <button class="button icon" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <form id="edit-form">
+      <label>Title<input name="title" maxlength="255"></label>
+      <label>Expires at (local time)<input name="expiresAt" type="datetime-local"></label>
+      <label class="checkbox"><input name="active" type="checkbox"> Link enabled</label>
+      <p class="feedback" id="edit-feedback" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button primary" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="analytics-dialog" aria-labelledby="analytics-title">
+    <div class="dialog-top">
+      <h2 id="analytics-title">Click analytics</h2>
+      <button class="button icon" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <label class="range">Date range
+      <select id="analytics-days">
+        <option value="7">Last 7 days</option>
+        <option value="30" selected>Last 30 days</option>
+        <option value="90">Last 90 days</option>
+      </select>
+    </label>
+    <p class="feedback" id="analytics-feedback" role="status" hidden></p>
+    <div id="analytics-content"></div>
+  </dialog>
+</body>
+</html>
